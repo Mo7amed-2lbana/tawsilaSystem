@@ -2,19 +2,23 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-const secret = process.env.JWT_SECRET;
+function getKey() {
+    const secret = process.env.JWT_SECRET;
 
-if (!secret) {
-    throw new Error("JWT_SECRET is not configured");
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured");
+    }
+
+    return new TextEncoder().encode(secret);
 }
-
-const key = new TextEncoder().encode(secret);
 
 export async function createSession(user: {
     id: string;
     email: string;
     role: string;
 }) {
+    const key = getKey();
+
     const token = await new SignJWT({
         userId: user.id,
         email: user.email,
@@ -43,7 +47,7 @@ export async function getSession() {
     if (!token) return null;
 
     try {
-        const { payload } = await jwtVerify(token, key);
+        const { payload } = await jwtVerify(token, getKey());
 
         if (
             typeof payload.userId !== "string" ||
@@ -65,6 +69,5 @@ export async function getSession() {
 
 export async function deleteSession() {
     const cookieStore = await cookies();
-
     cookieStore.delete("auth_token");
 }
