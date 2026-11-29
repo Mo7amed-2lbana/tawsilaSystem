@@ -51,7 +51,7 @@ async function main() {
     },
     {
       name: "محمد عبدالرحمن",
-      email: "536962591",
+      email: "0536962591",
       password: "Mm123456@",
       role: "courier",
     },
