@@ -36,7 +36,7 @@ const formatDate = (value: string) => {
 
 export default function Reports() {
   const [date, setDate] = useState(today());
-  const [name, setName] = useState("");
+  const [userName, setUserName] = useState("جاري التحميل...");
   const [company, setCompany] = useState<Company>("تاميكس");
   const [loaded, setLoaded] = useState("");
   const [delivered, setDelivered] = useState("");
@@ -54,11 +54,14 @@ export default function Reports() {
     setLoadingReports(true);
 
     try {
-      const response = await fetch("/api/reports", {
-        cache: "no-store",
-      });
+      const [response, meResponse] = await Promise.all([
+        fetch("/api/reports", { cache: "no-store" }),
+        fetch("/api/me", { cache: "no-store" }),
+      ]);
 
       const result = await response.json();
+      const me = await meResponse.json().catch(() => ({}));
+      if (meResponse.ok && me.user?.name) setUserName(me.user.name);
 
       if (!response.ok) {
         throw new Error(result.error || "تعذر تحميل التقارير");
@@ -97,10 +100,6 @@ export default function Reports() {
     const totalLoaded = Number(loaded);
     const totalDelivered = Number(delivered);
 
-    if (!name.trim()) {
-      return setMessage("من فضلك أدخل اسم المندوب");
-    }
-
     if (!companies.includes(company)) {
       return setMessage("من فضلك اختر شركة صحيحة");
     }
@@ -138,7 +137,6 @@ export default function Reports() {
         },
         body: JSON.stringify({
           date,
-          name: name.trim(),
           company,
           loaded: totalLoaded,
           delivered: totalDelivered,
@@ -154,7 +152,6 @@ export default function Reports() {
 
       setMessage("تم حفظ التقرير بنجاح ✓");
 
-      setName("");
       setCompany("تاميكس");
       setLoaded("");
       setDelivered("");
@@ -337,20 +334,12 @@ export default function Reports() {
               />
             </div>
 
-            {/* اسم المندوب */}
+            {/* اسم المندوب من الحساب المسجل */}
             <div>
-              <label className="mb-2 block text-sm font-bold">
-                اسم المندوب
-              </label>
-
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="اسم المندوب"
-                className="h-14 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 outline-none focus:border-[#e9ae16] focus:ring-2 focus:ring-amber-100"
-                required
-              />
+              <label className="mb-2 block text-sm font-bold">المندوب المسجل</label>
+              <div className="flex h-14 items-center rounded-xl border border-gray-200 bg-gray-100 px-3 font-bold text-slate-700">
+                {userName}
+              </div>
             </div>
 
             {/* اسم الشركة */}

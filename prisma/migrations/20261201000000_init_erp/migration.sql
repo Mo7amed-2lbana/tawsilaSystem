@@ -1,0 +1,16 @@
+CREATE TABLE "User" ("id" TEXT NOT NULL,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"passwordHash" TEXT NOT NULL,"role" TEXT NOT NULL DEFAULT 'courier',"jobTitle" TEXT DEFAULT 'مندوب توصيل',"baseSalary" DOUBLE PRECISION NOT NULL DEFAULT 0,"isActive" BOOLEAN NOT NULL DEFAULT true,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "User_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "Report" ("id" TEXT NOT NULL,"date" TIMESTAMP(3) NOT NULL,"loaded" INTEGER NOT NULL,"delivered" INTEGER NOT NULL,"rate" DOUBLE PRECISION NOT NULL,"company" TEXT NOT NULL DEFAULT 'تاميكس',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"userId" TEXT NOT NULL,CONSTRAINT "Report_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "Vehicle" ("id" TEXT NOT NULL,"plateNumber" TEXT NOT NULL,"type" TEXT NOT NULL,"make" TEXT,"model" TEXT,"year" INTEGER,"status" TEXT NOT NULL DEFAULT 'available',"monthlyRent" DOUBLE PRECISION NOT NULL DEFAULT 0,"notes" TEXT,"assignedToId" TEXT,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL,CONSTRAINT "Vehicle_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "Expense" ("id" TEXT NOT NULL,"title" TEXT NOT NULL,"category" TEXT NOT NULL,"amount" DOUBLE PRECISION NOT NULL,"date" TIMESTAMP(3) NOT NULL,"paymentType" TEXT NOT NULL DEFAULT 'cash',"notes" TEXT,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "Expense_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "Payroll" ("id" TEXT NOT NULL,"userId" TEXT NOT NULL,"month" INTEGER NOT NULL,"year" INTEGER NOT NULL,"baseSalary" DOUBLE PRECISION NOT NULL DEFAULT 0,"bonus" DOUBLE PRECISION NOT NULL DEFAULT 0,"deductions" DOUBLE PRECISION NOT NULL DEFAULT 0,"netSalary" DOUBLE PRECISION NOT NULL,"status" TEXT NOT NULL DEFAULT 'pending',"notes" TEXT,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL,CONSTRAINT "Payroll_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE INDEX "Report_userId_date_idx" ON "Report"("userId","date");
+CREATE INDEX "Report_company_date_idx" ON "Report"("company","date");
+CREATE UNIQUE INDEX "Vehicle_plateNumber_key" ON "Vehicle"("plateNumber");
+CREATE INDEX "Vehicle_status_idx" ON "Vehicle"("status");
+CREATE INDEX "Expense_date_category_idx" ON "Expense"("date","category");
+CREATE UNIQUE INDEX "Payroll_userId_month_year_key" ON "Payroll"("userId","month","year");
+CREATE INDEX "Payroll_year_month_status_idx" ON "Payroll"("year","month","status");
+ALTER TABLE "Report" ADD CONSTRAINT "Report_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Vehicle" ADD CONSTRAINT "Vehicle_assignedToId_fkey" FOREIGN KEY ("assignedToId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Payroll" ADD CONSTRAINT "Payroll_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
