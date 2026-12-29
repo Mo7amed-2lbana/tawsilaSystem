@@ -1,8 +1,6 @@
 
-import { PrismaClient as SQLiteClient } from "./generated/sqlite-client";
 import { PrismaClient as PostgresClient } from "@prisma/client";
 
-const source = new SQLiteClient();
 const target = new PostgresClient();
 
 async function main() {
