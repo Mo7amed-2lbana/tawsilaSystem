@@ -62,7 +62,7 @@ export async function GET() {
       delivered: string,
       rate: string}) => ({
       id: report.id,
-      date: report.date.toISOString().slice(0, 10),
+      date: report.date.toString().slice(0, 10),
       userId: report.user.id,
       name: report.user.name,
       company: report.company,
