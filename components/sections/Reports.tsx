@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-type Company = "تاميكس" | "ديليكس" | "شيبا";
+type Company = "تاميكس" | "ديليكس" | "شيبا" | "أي مايل" | "لوجستيكا" | "أرامكس" | "ميل" | "J&T";
 
 type Report = {
   id: string;
@@ -15,7 +15,7 @@ type Report = {
   rate: number;
 };
 
-const companies: Company[] = ["تاميكس", "ديليكس", "شيبا"];
+const companies: Company[] = ["تاميكس" | "ديليكس" | "شيبا" | "أي مايل" | "لوجستيكا" | "أرامكس" | "ميل" | "J&T"];
 
 const today = () => {
   const d = new Date();
