@@ -15,7 +15,7 @@ type Report = {
   rate: number;
 };
 
-const companies: Company[] = ["تاميكس" | "ديليكس" | "شيبا" | "أي مايل" | "لوجستيكا" | "أرامكس" | "ميل" | "J&T"];
+const companies: Company[] = ["تاميكس","ديليكس","شيبا","أي مايل","لوجستيكا","أرامكس","ميل","J&T"];
 
 const today = () => {
   const d = new Date();
