@@ -53,24 +53,29 @@ export async function GET() {
       ],
     });
 
-    const result = reports.map((report:{id:string,
-      date: string,
-      userId:string,
-      name: string,
-      company: string,
-      loaded: string,
-      delivered: string,
-      rate: string}) => ({
-      id: report.id,
-      date: report.date.toString().slice(0, 10),
-      userId: report.user.id,
-      name: report.user.name,
-      company: report.company,
-      loaded: report.loaded,
-      delivered: report.delivered,
-      rate: report.rate,
-    }));
-
+    type ReportData = {
+  id: string;
+  date: Date;
+  company: string;
+  loaded: number;
+  delivered: number;
+  rate: number;
+  user: {
+    id: string;
+    name: string;
+  };
+};
+    
+const result = reports.map((report: ReportData) => ({
+  id: report.id,
+  date: report.date.toISOString().slice(0, 10),
+  userId: report.user.id,
+  name: report.user.name,
+  company: report.company,
+  loaded: report.loaded,
+  delivered: report.delivered,
+  rate: report.rate,
+}));
     return NextResponse.json(result, {
       headers: {
         "Cache-Control": "no-store",
