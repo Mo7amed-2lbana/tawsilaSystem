@@ -53,7 +53,14 @@ export async function GET() {
       ],
     });
 
-    const result = reports.map((report) => ({
+    const result = reports.map((report:{id:string,
+      date: string,
+      userId:string,
+      name: string,
+      company: string,
+      loaded: string,
+      delivered: string,
+      rate: string}) => ({
       id: report.id,
       date: report.date.toISOString().slice(0, 10),
       userId: report.user.id,
